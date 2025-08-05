@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT問題處理流程圖</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #1976D2;
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #666;
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+        }
+        .mermaid {
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        .legend h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        .legend-item {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 0.9em;
+        }
+        .start-end { background: #f0f4c3; color: #827717; }
+        .decision { background: #fff8e1; color: #e65100; }
+        .basic { background: #e3f2fd; color: #0d47a1; }
+        .cross { background: #e8f5e9; color: #1b5e20; }
+        .urgent { background: #ffebee; color: #b71c1c; }
+        .night { background: #edeef0; color: #37474f; }
+        .record { background: #fffde7; color: #f57f17; }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9em;
+        }
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 IT問題處理流程圖</h1>
+            <p>標準化問題處理流程 | 快速響應 | 有效解決</p>
+        </div>
+
+        <div class="mermaid">
+flowchart TD
+    Start([問題發生]) --> Discover[現場人員發現問題]
+    Discover --> Radio[對講機通知IT]
+    Radio --> ITReceive[IT接收通報]
+    ITReceive --> Grade{問題分級}
+
+    %% 左側路徑 - 一級基礎問題
+    Grade -->|一級基礎問題<br/>輸入錯誤/錄像異常/場控問題/流媒體問題/用戶端問題| ITSolve{IT能否解決?}
+    ITSolve -->|否| CrossDept[申請跨部門支援]
+    CrossDept --> Coordinate[Mini Game協調]
+    Coordinate --> TelegramNotify[Telegram群組通報]
+    TelegramNotify --> AssignTeam[分派相關人員]
+
+    AssignTeam --> DevTeam[開發部門<br/>Jackie/Dabluo]
+    AssignTeam --> CSTeam[客服部門<br/>David/ESCA]
+    AssignTeam --> NetTeam[網通部<br/>Joeven/Janbert]
+
+    DevTeam --> DevProcess[結果修改/程序修正]
+    CSTeam --> CSProcess[用戶補償處理]
+    NetTeam --> NetProcess[網絡設備修復]
+
+    ITSolve -->|能| ITExecuteFix[IT執行修復]
+    ITExecuteFix --> ITVerifyFix[檢驗修復結果]
+    ITVerifyFix --> ITFixed[IT獨立解決]
+
+    %% 右側路徑 - Jackie專門處理
+    Grade -->|明確需要Jackie處理<br/>程序錯誤/結果修改| TimeCheck{是否工作時間?}
+    TimeCheck -->|工作時間<br/>10:00-21:00| JackieWork[Jackie排查處理]
+    TimeCheck -->|夜間時段<br/>21:00-10:00| NightNotify[群組通報問題]
+
+    NightNotify --> StaffCheck{有值班人員?}
+    StaffCheck -->|技術值班| NotifyTech[通知技術值班人員]
+    StaffCheck -->|有部門負責人| NotifyMgr[通知部門負責人]
+    StaffCheck -->|3分鐘無響應| RecordOnly[記錄事件<br/>繼續遊戲]
+
+    NotifyTech --> TechProcess[值班處理]
+    NotifyMgr --> MgrProcess[負責人處理]
+
+    %% 二級嚴重問題路徑
+    Grade -->|二級嚴重問題<br/>電力中斷/網絡斷線| IT2[IT診斷問題]
+    IT2 --> ITExecute[IT執行修復措施]
+    ITExecute --> ITVerify[檢驗修復結果]
+    ITVerify --> ReportUp[匯報上級]
+    ReportUp --> CheckSolve{確認解決?}
+    CheckSolve -->|已解決| UrgentResolved[問題解決]
+    CheckSolve -->|未解決| NeedHelp[需要跨部門協助]
+    NeedHelp --> Coordinate
+
+    %% 所有解決路徑匯總
+    ITFixed --> Record[記錄處理過程]
+    DevProcess --> Record
+    CSProcess --> Record
+    NetProcess --> Record
+    JackieWork --> Record
+    TechProcess --> Record
+    MgrProcess --> Record
+    UrgentResolved --> Record
+    RecordOnly --> Track24[24小時內跟進處理完畢]
+
+    Record --> Track[追蹤確認]
+    Track24 --> Track
+    Track --> End([事件解決])
+
+    %% 樣式定義與配色
+    classDef start fill:#f0f4c3,stroke:#c0ca33,stroke-width:3px,color:#827717
+    classDef decision fill:#fff8e1,stroke:#ffb300,stroke-width:2px,color:#e65100
+    classDef basic fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,color:#0d47a1
+    classDef jackie fill:#ede7f6,stroke:#ab47bc,stroke-width:2px,color:#4a148c
+    classDef urgent fill:#ffebee,stroke:#ef5350,stroke-width:2px,color:#b71c1c
+    classDef cross fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,color:#1b5e20
+    classDef resolved fill:#e0f7fa,stroke:#4dd0e1,stroke-width:2px,color:#006064
+    classDef record fill:#fffde7,stroke:#ffd54f,stroke-width:2px,color:#f57f17
+    classDef night fill:#edeef0,stroke:#90a4ae,stroke-width:2px,color:#37474f
+
+    %% 套用樣式
+    class Start,End start
+    class Grade,ITSolve,TimeCheck,StaffCheck,CheckSolve decision
+    class ITExecuteFix,ITVerifyFix,IT2,ITExecute,ITVerify,ReportUp,NeedHelp basic
+    class CrossDept,Coordinate,TelegramNotify,AssignTeam,DevTeam,CSTeam,NetTeam cross
+    class JackieWork,DevProcess,CSProcess,NetProcess jackie
+    class UrgentResolved resolved
+    class NightNotify,NotifyTech,NotifyMgr,RecordOnly,TechProcess,MgrProcess night
+    class Record,Track,Track24 record
+        </div>
+
+        <div class="legend">
+            <h3>🎨 圖例說明</h3>
+            <div class="legend-item start-end">開始/結束</div>
+            <div class="legend-item decision">判斷節點</div>
+            <div class="legend-item basic">IT基礎處理</div>
+            <div class="legend-item cross">跨部門協調</div>
+            <div class="legend-item urgent">緊急問題</div>
+            <div class="legend-item night">夜間處理</div>
+            <div class="legend-item record">記錄追蹤</div>
+        </div>
+
+        <div class="footer">
+            <p>📅 最後更新：2025年8月5日 | 🏢 IT部門標準作業程序</p>
+            <p>💡 如有疑問請聯繫 IT 部門或相關負責人</p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
